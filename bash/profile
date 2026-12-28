@@ -15,6 +15,10 @@ if [ -d /opt/homebrew/bin ]; then
     PATH=/opt/homebrew/bin:${PATH}
 fi
 
+if [ -d /opt/homebrew/opt/llvm/bin ]; then
+    PATH=/opt/homebrew/opt/llvm/bin:${PATH}
+fi
+
 PLAN9=$HOME/src/plan9port export PLAN9
 PATH=$PATH:$PLAN9/bin
 
