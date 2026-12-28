@@ -28,7 +28,6 @@ PKGS=(
     tree
     units
     unzip # needed for prepare.sh
-    wget
     xclip
 
     # GUI things:
