@@ -52,6 +52,5 @@ usermod -aG dialout $USER
 if ! command -v jump &> /dev/null
 then
     echo "jump not found, installing..."
-    wget -O /tmp/jump_0.30.1_amd64.deb https://github.com/gsamokovarov/jump/releases/download/v0.30.1/jump_0.30.1_amd64.deb
-    dpkg -i /tmp/jump_0.30.1_amd64.deb
+    curl -fsSL https://raw.githubusercontent.com/gsamokovarov/jump/main/install.sh | bash
 fi
