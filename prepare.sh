@@ -248,6 +248,13 @@ symlink $here/bash/aliases ~/.bash_aliases
 symlink $here/bash/profile ~/.profile
 
 #================
+# Gnome
+#================
+if [[ $platform == 'linux' ]]; then
+    gsettings set org.gnome.desktop.input-sources xkb-options "['caps:escape']"
+fi
+
+#================
 # i3
 #================
 mkdir -p ~/.i3
