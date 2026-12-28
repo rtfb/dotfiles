@@ -92,11 +92,21 @@ realpath() {
 }
 
 default_email='vytas@rtfb.lt'
-
 user_name=`whoami`
-user_record=`getent passwd $user_name`
-user_gecos_field=`echo "$user_record" | cut -d ':' -f 5`
-user_full_name=`echo "$user_gecos_field" | cut -d ',' -f 1`
+case $platform in
+    'linux')
+        user_record=`getent passwd $user_name`
+        user_gecos_field=`echo "$user_record" | cut -d ':' -f 5`
+        user_full_name=`echo "$user_gecos_field" | cut -d ',' -f 1`
+        ;;
+    'osx')
+        user_full_name=`dscacheutil -q user -a name $user_name | grep '^gecos:' | cut -d' ' -f2-`
+        ;;
+    *)
+        echo "Don't know how to get user full name."
+        exit
+        ;;
+esac
 
 if [ $default_vcs_settings -eq 1 ]; then
     backup ~/.hgrc.local
