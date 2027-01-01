@@ -1,12 +1,9 @@
 
-export GOPATH=~/go
-export GOBIN=$GOPATH/bin
-
-CDPATH=$GOPATH/src/github.com:$GOPATH/src/code.google.com/p:$GOPATH/src/bitbucket.org
+export GOPATH=$HOME/go
+export GOROOT=/usr/local/go
 
 PATH=$GOPATH/bin:${PATH}
 PATH=$GOROOT/bin:${PATH}
-PATH=$GOBIN:${PATH}
 PATH=$HOME/bin:${PATH}
 PATH=$HOME/.local/bin:${PATH}
 PATH=${PATH}:~/zig
