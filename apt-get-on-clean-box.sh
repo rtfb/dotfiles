@@ -43,10 +43,10 @@ SNAPS=(
 snap install ${SNAPS[@]}
 
 # Let my user use docker without sudo:
-usermod -aG docker $USER
+usermod -aG docker rtfb
 
 # Let my user access serial without sudo:
-usermod -aG dialout $USER
+usermod -aG dialout rtfb
 
 if ! command -v jump &> /dev/null
 then
