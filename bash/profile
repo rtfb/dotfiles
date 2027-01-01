@@ -6,7 +6,6 @@ PATH=$GOPATH/bin:${PATH}
 PATH=$GOROOT/bin:${PATH}
 PATH=$HOME/bin:${PATH}
 PATH=$HOME/.local/bin:${PATH}
-PATH=${PATH}:~/zig
 
 if [ -d /opt/homebrew/bin ]; then
     PATH=/opt/homebrew/bin:${PATH}
